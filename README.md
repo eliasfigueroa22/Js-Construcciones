@@ -1,3 +1,7 @@
+<!-- Spanish translation in README.es.md. When changing one, update the other. -->
+
+**English** | [Español](README.es.md)
+
 # JS Construcciones: from 42 Excel files to one source of truth
 
 A construction company in Paraguay ran 10 to 15 projects at a time and tracked every purchase, payment and collection in **42 separate Excel files**, one per project. Every report needed 30 to 60 minutes of manual cleanup, and nobody could answer simple questions like *"how much cement did we buy across all projects?"*.
@@ -242,7 +246,8 @@ cd v2_analytics/dbt_project && dbt deps && dbt run && dbt test
 ### Repository structure
 
 ```
-├── README.md
+├── README.md                       # This file
+├── README.es.md                    # Spanish version
 ├── requirements.txt
 ├── .env.example
 ├── Photos/                         # Screenshots and project photo
