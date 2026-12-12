@@ -19,6 +19,11 @@ from pathlib import Path
 
 import duckdb
 
+try:
+    from .anonymize_sample import anonymize
+except ImportError:  # run as a script
+    from anonymize_sample import anonymize
+
 # ── Paths ───────────────────────────────────────────────────────────────
 SCRIPT_DIR = Path(__file__).resolve().parent
 SOURCE_DB = SCRIPT_DIR.parent / "warehouse" / "js_construcciones.duckdb"
@@ -647,6 +652,10 @@ def main():
             )
 
     print(f"  Added {fs_count} rows\n")
+
+    # ── 9. Second anonymization pass (names, free text, amounts) ────
+    print("Anonymizing projects, free text and amounts...")
+    anonymize(dst)
 
     # ── Summary ─────────────────────────────────────────────────────
     print("=" * 50)
